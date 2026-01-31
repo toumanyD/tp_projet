@@ -1,0 +1,32 @@
+<h2><%= conge ? "Modifier" : "Nouvelle" %> demande</h2>
+
+<form method="POST" action="<%= conge ? '/conges/' + conge.id : '/conges' %>">
+    <label>Nom :</label>
+    <input type="text" name="employee_name" value="<%= conge ? conge.employee_name : '' %>" required><br><br>
+
+    <label>Code :</label>
+    <input type="text" name="employee_code" value="<%= conge ? conge.employee_code : '' %>" required><br><br>
+
+    <label>Date de début :</label>
+    <input type="date" id="start_date" name="start_date" value="<%= conge ? conge.start_date : '' %>" required><br><br>
+
+    <label>Date de fin :</label>
+    <input type="date" id="end_date" name="end_date" value="<%= conge ? conge.end_date : '' %>" required><br><br>
+
+    <label>Motif :</label>
+    <input type="text" name="motif" value="<%= conge ? conge.motif : '' %>" required><br><br>
+
+    <button>Enregistrer</button>
+</form>
+
+<script>
+const startInput = document.getElementById('start_date');
+const endInput = document.getElementById('end_date');
+
+endInput.addEventListener('input', () => {
+    if(startInput.value && endInput.value && startInput.value > endInput.value){
+        alert("La date de fin ne peut pas être avant la date de début !");
+        endInput.value = '';
+    }
+});
+</script>

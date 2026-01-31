@@ -1,0 +1,60 @@
+<h2>Mes demandes de congés</h2>
+<a href="/conges/new">Nouvelle demande</a>
+
+<table border="1" cellpadding="5" cellspacing="0">
+    <tr>
+        <th>N°</th>
+        <th>Nom</th>
+        <th>Code</th>
+        <th>Début</th>
+        <th>Fin</th>
+        <th>Motif</th>
+        <th>Modifier</th>
+        <th>Supprimer</th>
+    </tr>
+
+    <% conges.forEach((c, index) => { 
+        const start = new Date(c.start_date);
+        const end = new Date(c.end_date);
+
+        const formatDate = (date) => {
+            const d = date.getDate().toString().padStart(2,'0');
+            const m = (date.getMonth()+1).toString().padStart(2,'0');
+            const y = date.getFullYear();
+            return `${d}/${m}/${y}`;
+        };
+    %>
+
+    <tr>
+        <!-- Numérotation propre -->
+        <td><%= index + 1 %></td>
+
+        <td><%= c.employee_name %></td>
+        <td><%= c.employee_code %></td>
+        <td><%= formatDate(start) %></td>
+        <td><%= formatDate(end) %></td>
+        <td><%= c.motif %></td>
+
+        <!-- MODIFIER -->
+        <td>
+            <% if (c.status === 'EN_ATTENTE') { %>
+                <a href="/conges/<%= c.id %>/edit">Modifier</a>
+            <% } else { %>
+                -
+            <% } %>
+        </td>
+
+        <!-- SUPPRIMER -->
+        <td>
+            <% if (c.status === 'EN_ATTENTE') { %>
+                <form method="POST" action="/conges/<%= c.id %>/delete" style="display:inline">
+                    <button type="submit">Supprimer</button>
+                </form>
+            <% } else { %>
+                -
+            <% } %>
+        </td>
+    </tr>
+
+    <% }) %>
+</table>
